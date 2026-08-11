@@ -1,13 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import {
-  motion,
-  useMotionValue,
-  useSpring,
-  useTransform,
-  useReducedMotion,
-} from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useReducedMotionSafe } from "@/app/_lib/motion";
 
 /**
  * Subtle 3D tilt toward the pointer, plus a soft highlight that tracks it.
@@ -20,7 +15,7 @@ import {
  */
 export default function TiltCard({ children, className = "", max = 7 }) {
   const ref = useRef(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
 
   const px = useMotionValue(0.5);
   const py = useMotionValue(0.5);

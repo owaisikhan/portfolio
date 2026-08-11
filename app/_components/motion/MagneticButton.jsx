@@ -1,12 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import {
-  motion,
-  useMotionValue,
-  useSpring,
-  useReducedMotion,
-} from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
+import { useReducedMotionSafe } from "@/app/_lib/motion";
 
 // Declared at module scope on purpose. Building these inside the component
 // (even memoised) creates a component type during render, which resets the
@@ -30,7 +26,7 @@ export default function MagneticButton({
   ...rest
 }) {
   const ref = useRef(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
